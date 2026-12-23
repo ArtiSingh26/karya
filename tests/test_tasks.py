@@ -1,14 +1,10 @@
 from fastapi.testclient import TestClient
-from app.main import app, task_store
+from app.main import app
 import pytest
 
+pytestmark = pytest.mark.usefixtures("reset_tasks")
 client = TestClient(app)
 
-@pytest.fixture(autouse=True)
-def reset_tasks():
-    task_store.clear() #This empties our in-memory list before the test runs, ensuring that previously created tasks don't affect the result.
-    yield
-    task_store.clear()
 
 def test_health():
     response = client.get("/health")
